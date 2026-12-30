@@ -1,7 +1,7 @@
 {
   "id": "linen",
   "name": "Linge et blanchisserie",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Stock de linge, tournées de blanchisserie, lits à préparer.",
   "icon": "laundry",
   "group": "stay",
@@ -13,7 +13,7 @@
   ],
   "requires": [],
   "guestflow": ">=3.18.0",
-  "sdk": "^2.97.0",
+  "sdk": "^2.102.0",
   "changelog": {
     "1.0.0": [
       "Première version publiée en paquet."
@@ -114,6 +114,10 @@
       "Le dialogue du voyage blanchisserie exceptionnel reprend le titre standard, et ses boutons s'empilent sur téléphone.",
       "Les titres de la page Linge suivent les autres écrans ; la corbeille du voyage exceptionnel passe en rouge.",
       "Demande le SDK 2.97.0 de GuestFlow."
+    ],
+    "1.6.1": [
+      "L'interface du plugin est reconstruite avec des outils à jour ; rien ne change à l'écran.",
+      "Demande le SDK 2.102.0 de GuestFlow."
     ]
   }
 }
