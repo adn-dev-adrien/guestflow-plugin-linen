@@ -170,16 +170,18 @@ towel sets, global across all properties) in a dedicated Settings sub-menu. The 
 
 ### 3.6 Re-computation triggers
 
-15. The simulation runs **on demand**, server-side, for every `GET /api/planning/linen-inventory`
-    and `GET /api/dashboard/linen-shortage` call. No persistent cache (yet — see rule 17).
+15. The simulation runs **on demand**, server-side, for every `GET /api/planning/laundry/days`
+    (the clean stock after each laundry day, when the window reaches today or later) and
+    `GET /api/dashboard/linen-shortage` call. No persistent cache (yet — see rule 17).
 
 16. The client triggers a fetch:
-    - On Planning page load (already in the existing laundry-summary fetch — extend that
-      endpoint OR add a parallel one).
+    - On Planning page load, and for each further window of days it shows: the stock comes with the
+      laundry cards, in one call.
+    - After every write on a laundry card or an extra trip, for the window shown.
     - On Dashboard page load.
-    - After every successful reservation create / update / delete via the existing API
-      (the client refreshes the relevant view on success).
-    - After every successful option / settings save that touches a linen-related field.
+
+    A reservation, option or settings save triggers no fetch of its own: the projection is never
+    stored (rule 15), so the next display of the Planning or the Dashboard is up to date.
 
 17. **Caching is out of scope for V1.** The bounded data (≤ 365 days × ≤ ~50 active
     reservations per day = ~18 000 cell evaluations per call) keeps the simulation under
@@ -260,7 +262,7 @@ towel sets, global across all properties) in a dedicated Settings sub-menu. The 
 
 | Method | Endpoint | Request | Response | Notes |
 |---|---|---|---|---|
-| GET | `/api/planning/linen-inventory?from=YYYY-MM-DD&to=YYYY-MM-DD` | — | `{ horizon: 'YYYY-MM-DD', days: [{ date, byType: { single: { clean, inCirculation, dirty, atLaundry, shortageMissing }, ... } }] }` | One entry per **laundry day** in the range. The client picks the relevant entries to display under each Planning laundry card. |
+| ~~GET~~ | ~~`/api/planning/linen-inventory?from=YYYY-MM-DD&to=YYYY-MM-DD`~~ _(removed: the clean stock is `inventoryAfter` of `GET /api/planning/laundry/days`, [linen-laundry-days.md](linen-laundry-days.md) §4.3)_ | — | `{ horizon: 'YYYY-MM-DD', days: [{ date, byType: { single: { clean, inCirculation, dirty, atLaundry, shortageMissing }, ... } }] }` | One entry per **laundry day** in the range. The client picks the relevant entries to display under each Planning laundry card. |
 | GET | `/api/dashboard/linen-shortage` | — | `{ horizon: 'YYYY-MM-DD', shortagesByType: [{ type, firstShortageDate, maxMissing, impactedReservations: [{ id, clientName, startDate, endDate }] }] }` | Empty `shortagesByType` array when no shortage. |
 
 The `linenStock` block on `GET /api/settings` :
